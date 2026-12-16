@@ -19,7 +19,8 @@ Route::prefix('admin')->group(function () {
 
     Route::middleware('auth')->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('admin.logout');
-        Route::get('/', [ContactAdminController::class, 'index'])->name('admin.contacts.index');
+        Route::get('/', [ContactAdminController::class, 'dashboard'])->name('admin.dashboard');
+        Route::get('entries', [ContactAdminController::class, 'index'])->name('admin.contacts.index');
         Route::get('contacts/export', [ContactAdminController::class, 'export'])->name('admin.contacts.export');
         Route::get('contacts/{contact}', [ContactAdminController::class, 'show'])->name('admin.contacts.show');
         Route::delete('contacts/{contact}', [ContactAdminController::class, 'destroy'])->name('admin.contacts.destroy');

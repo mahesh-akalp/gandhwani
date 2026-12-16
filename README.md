@@ -41,7 +41,7 @@ Optional: in `config/app.php` set `'timezone' => 'Asia/Kolkata'` so dates show i
     php artisan migrate
     php artisan db:seed --class=AdminSeeder
 
-Add to `database/seeders/DatabaseSeeder.php` if you prefer: `$this->call(AdminSeeder::class);`
+
 
 ## Step 6 – Run
     php artisan serve
@@ -73,3 +73,11 @@ Point your web root to `public/`, set `APP_ENV=production`, `APP_DEBUG=false`.
 ## Next ideas
 Add a real participation-entry form (video link, theme, format) as a second
 table; add QR code image to the poster section; role-based admins.
+
+## Update (v2)
+* "Apply Now" now opens the same popup in **Application mode** (theme, format and a video link are required).
+  "Contact Us" opens it in **Contact mode**. Both are stored in the `contacts` table (`type` = apply | contact).
+* After copying the new files run: `php artisan migrate` (adds `type`, `theme`, `format` columns).
+* `CONTEST_FORM_URL` is no longer used.
+* Admin: Dashboard, tabs (All / Applications / Contact messages), search + date filter, CSV export
+  (ticked rows only, otherwise everything matching the current filters).

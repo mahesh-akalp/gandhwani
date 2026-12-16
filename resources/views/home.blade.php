@@ -14,7 +14,10 @@
             <a href="#rules">Rules</a>
             <a href="#posters">Posters</a>
         </nav>
-        <button class="btn btn-ghost" data-open-contact>Contact Us</button>
+        <div class="nav-btns">
+            <button class="btn btn-primary" data-open-contact="apply">Apply Now</button>
+            <button class="btn btn-ghost" data-open-contact>Contact Us</button>
+        </div>
     </div>
 </header>
 
@@ -28,7 +31,7 @@
             <p class="hero-en">{{ $c['tagline_en'] }}</p>
             <p class="hero-lead">{{ $c['lead_hi'] }}</p>
             <div class="hero-cta">
-                <a class="btn btn-primary" href="{{ $c['form_url'] }}" target="_blank" rel="noopener">Apply Now</a>
+                <button class="btn btn-primary" data-open-contact="apply">Apply Now</button>
                 <button class="btn btn-outline" data-open-contact>Contact Us</button>
             </div>
             <div class="stats">
@@ -133,7 +136,7 @@
             <div class="banner">
                 <b>{{ $c['last_date'] }}</b>
                 <p>{{ $c['cta_line'] }}</p>
-                <a class="btn btn-primary" href="{{ $c['form_url'] }}" target="_blank" rel="noopener">Apply Now</a>
+                <button class="btn btn-primary" data-open-contact="apply">Apply Now</button>
             </div>
         </div>
     </section>
@@ -252,6 +255,7 @@
         </div>
         <div>
             <h5>Get in Touch</h5>
+            <button class="btn btn-primary" data-open-contact="apply">Apply Now</button>
             <button class="btn btn-ghost" data-open-contact>Contact Us</button>
             <div class="tags">@foreach(array_slice($c['hashtags'], 0, 3) as $h)<span>{{ $h }}</span>@endforeach</div>
         </div>

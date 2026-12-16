@@ -10,7 +10,7 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return Auth::check() ? redirect()->route('admin.contacts.index') : view('admin.login');
+        return Auth::check() ? redirect()->route('admin.dashboard') : view('admin.login');
     }
 
     public function login(Request $request)
@@ -22,7 +22,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended(route('admin.contacts.index'));
+            return redirect()->intended(route('admin.dashboard'));
         }
 
         return back()->withErrors(['email' => 'Email or password is incorrect.'])->onlyInput('email');

@@ -4,22 +4,26 @@
         <button class="modal-x" data-close-contact aria-label="Close">×</button>
 
         <aside class="cm-side">
-            <h3 id="cm-title">Contact Us <small>संपर्क करें</small></h3>
-            <p>अपनी जानकारी भेजिए, हमारी टीम आपसे जल्द संपर्क करेगी।<br>Share your details and our team will get back to you.</p>
+            <h3 id="cm-title"><span data-contact="Contact Us" data-apply="Apply Now">Contact Us</span>
+                <small data-contact="संपर्क करें" data-apply="आवेदन करें">संपर्क करें</small></h3>
+            <p data-contact="अपनी जानकारी भेजिए, हमारी टीम आपसे जल्द संपर्क करेगी। Share your details and our team will get back to you."
+               data-apply="अपनी थीम चुनिए, वीडियो का लिंक जोड़िए और आवेदन भेज दीजिए। Pick a theme, add your video link and apply.">अपनी जानकारी भेजिए, हमारी टीम आपसे जल्द संपर्क करेगी। Share your details and our team will get back to you.</p>
             <ul>
                 <li>Quick – takes under a minute</li>
-                <li>Only name, mobile and address are required</li>
-                <li>Add your video or profile links (optional)</li>
+                <li data-contact="Only name, mobile and address are required" data-apply="Video must be on a public Instagram, Facebook or X account">Only name, mobile and address are required</li>
+                <li data-contact="Add your video or profile links (optional)" data-apply="Top 50 win ₹1,000 – ₹10,000">Add your video or profile links (optional)</li>
             </ul>
             <div class="cm-date">Last date to apply<b>23 जनवरी 2027</b></div>
         </aside>
 
         <div class="cm-main">
             <div id="cm-form-wrap">
-                <h4>Your details</h4>
+                <h4 data-contact="Your details" data-apply="Your application">Your details</h4>
                 <p class="sub">* required fields</p>
                 <form id="contactForm" novalidate data-action="{{ route('contact.store') }}">
                     @csrf
+                    <input type="hidden" name="type" id="f-type" value="contact">
+
                     <div class="fld">
                         <label for="f-name">Name <i>*</i> <small>नाम</small></label>
                         <div class="inp">
@@ -56,8 +60,38 @@
                         <em class="err" data-err="email"></em>
                     </div>
 
+                    {{-- Apply-only fields --}}
+                    <div class="apply-only" hidden>
+                        <div class="fld">
+                            <label for="f-theme">Theme <i>*</i> <small>विषय</small></label>
+                            <div class="inp sel">
+                                <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+                                <select id="f-theme" name="theme">
+                                    <option value="">Choose a theme</option>
+                                    @foreach(config('contest.themes') as [$hi, $en])
+                                        <option value="{{ $hi }}">{{ $hi }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <em class="err" data-err="theme"></em>
+                        </div>
+                        <div class="fld">
+                            <label for="f-format">Video format <i>*</i> <small>फॉर्मेट</small></label>
+                            <div class="inp sel">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+                                <select id="f-format" name="format">
+                                    <option value="">Choose a format</option>
+                                    @foreach(config('contest.formats') as [$ic, $en, $hi])
+                                        <option value="{{ $en }}">{{ $en }} – {{ $hi }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <em class="err" data-err="format"></em>
+                        </div>
+                    </div>
+
                     <div class="links-box">
-                        <label>Video / Profile Links <small>(optional)</small></label>
+                        <label><span data-contact="Video / Profile Links (optional)" data-apply="Video Link * (Instagram / Facebook / X)">Video / Profile Links (optional)</span></label>
                         <div id="urlList">
                             <div class="url-row">
                                 <div class="inp">
@@ -71,7 +105,8 @@
                         <button type="button" id="addUrl">+ Add another link</button>
                     </div>
 
-                    <button type="submit" class="btn btn-primary cm-send" id="cmSubmit">Send</button>
+                    <button type="submit" class="btn btn-primary cm-send" id="cmSubmit"
+                            data-contact="Send Message" data-apply="Submit Application">Send Message</button>
                     <p class="form-msg err" id="cmError" hidden></p>
                 </form>
             </div>

@@ -16,7 +16,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: .12 });
-    $$('.card,.themes li,.fmt,.reward,.timeline li,.checks li,.table .row,.banner,.poster,.dl').forEach(el => {
+    $$('.card,.themes li,.fmt,.reward,.timeline li,.banner,.poster,.dl').forEach(el => {
       const i = [...el.parentElement.children].indexOf(el);
       el.style.setProperty('--d', Math.min(i, 8) * 0.07 + 's');
       el.classList.add('rv'); io.observe(el);
@@ -47,13 +47,25 @@
   const list = $('#urlList');
   const MAX_URLS = 10;
 
-  const open = () => { modal.hidden = false; if (fab) fab.classList.add('hide'); document.body.classList.add('lock'); $('[name=name]', form).focus(); };
+  // mode: 'contact' (Contact Us buttons) or 'apply' (Apply Now buttons)
+  const setMode = mode => {
+    $('#f-type').value = mode;
+    $$('[data-contact]', modal).forEach(el => el.textContent = el.dataset[mode]);
+    $('.apply-only', modal).hidden = mode !== 'apply';
+    $('#urlList input').placeholder = mode === 'apply' ? 'Paste your video link' : 'https://instagram.com/...';
+    clearErrors();
+    $('#cm-success').hidden = true; $('#cm-form-wrap').hidden = false;
+  };
+  const open = mode => {
+    setMode(mode);
+    modal.hidden = false; if (fab) fab.classList.add('hide'); document.body.classList.add('lock'); $('[name=name]', form).focus();
+  };
   const close = () => {
     modal.hidden = true; document.body.classList.remove('lock'); if (fab) fab.classList.remove('hide');
     // reset to form view for next time
     $('#cm-success').hidden = true; $('#cm-form-wrap').hidden = false;
   };
-  $$('[data-open-contact]').forEach(b => b.addEventListener('click', open));
+  $$('[data-open-contact]').forEach(b => b.addEventListener('click', () => open(b.dataset.openContact === 'apply' ? 'apply' : 'contact')));
   $$('[data-close-contact]').forEach(b => b.addEventListener('click', close));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
 
@@ -104,13 +116,13 @@
       } else {
         $('#cm-success-text').textContent = data.message;
         $('#cm-form-wrap').hidden = true; $('#cm-success').hidden = false;
-        form.reset();
+        const keep = $('#f-type').value; form.reset(); $('#f-type').value = keep;
         $$('.url-row', list).slice(1).forEach(r => r.remove());
       }
     } catch (err) {
       const m = $('#cmError'); m.textContent = 'Network error. Please check your connection.'; m.hidden = false;
     } finally {
-      btn.disabled = false; btn.textContent = 'Send';
+      btn.disabled = false; btn.textContent = btn.dataset[$('#f-type').value];
     }
   });
 })();

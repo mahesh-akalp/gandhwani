@@ -6,7 +6,6 @@
  */
 return [
 
-    'form_url' => env('CONTEST_FORM_URL', '#'),   // official participation form / QR link
 
     'title_en' => 'Gandhwani Video Creative Contest',
     'title_hi' => 'गंधवानी वीडियो क्रिएटिव कॉन्टेस्ट',
