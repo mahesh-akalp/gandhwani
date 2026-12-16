@@ -12,7 +12,7 @@
 <div class="lg">
     <div class="lg-art">
         <h2>Gandhwani<br><span>Video Creative Contest</span></h2>
-        <p>कंटेंट बनाओ – इनाम पाओ<br>Manage applications and contact messages in one place.</p>
+        <p>कंटेंट बनाओ – इनाम पाओ<br>Review and export contest applications in one place.</p>
     </div>
     <div class="lg-form">
         <form method="POST" action="{{ route('admin.login.post') }}">

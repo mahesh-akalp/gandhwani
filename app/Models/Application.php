@@ -4,16 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Contact extends Model
+class Application extends Model
 {
-    protected $fillable = ['type', 'name', 'mobile', 'address', 'email', 'theme', 'format', 'urls', 'ip_address'];
+    protected $fillable = ['name', 'mobile', 'address', 'email', 'theme', 'format', 'urls', 'ip_address'];
 
     protected $casts = ['urls' => 'array'];
-
-    public function isApplication(): bool
-    {
-        return $this->type === 'apply';
-    }
 
     public function getInitialsAttribute(): string
     {

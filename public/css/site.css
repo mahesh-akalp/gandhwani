@@ -178,7 +178,7 @@ p{margin:0 0 1em}
 .fab:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
 .fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}
 
-/* ===== contact popup ===== */
+/* ===== apply popup ===== */
 .modal[hidden]{display:none}
 .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
 .modal-bg{position:absolute;inset:0;background:rgba(6,16,32,.7);backdrop-filter:blur(4px);animation:fade .2s}
@@ -258,7 +258,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
 .nav-links{margin-left:auto}.nav-links+.nav-btns{margin-left:0}
 .nav .btn{padding:.5em 1.2em;font-size:.9rem}
 @media(max-width:860px){.nav-btns{margin-left:auto}}
-@media(max-width:480px){.nav-btns .btn-ghost{display:none}.brand span{display:none}}
 .foot .btn{margin-right:8px}
 .inp select{width:100%;font:inherit;font-size:.95rem;padding:.72em .9em .72em 2.6em;border:1.5px solid var(--line);border-radius:12px;background:#f8fafd;appearance:none;transition:border-color .2s,box-shadow .2s;cursor:pointer;text-overflow:ellipsis}
 .inp select:hover{border-color:#b7c5d9}
@@ -266,4 +265,3 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
 .inp select.bad{border-color:#c0392b;background:#fff6f5}
 .inp:focus-within svg{stroke:var(--saffron-d)}
 .inp.sel::after{content:"▾";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.apply-only[hidden]{display:none}

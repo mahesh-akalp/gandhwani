@@ -15,8 +15,7 @@
             <a href="#posters">Posters</a>
         </nav>
         <div class="nav-btns">
-            <button class="btn btn-primary" data-open-contact="apply">Apply Now</button>
-            <button class="btn btn-ghost" data-open-contact>Contact Us</button>
+            <button class="btn btn-primary" data-open-apply>Apply Now</button>
         </div>
     </div>
 </header>
@@ -31,8 +30,8 @@
             <p class="hero-en">{{ $c['tagline_en'] }}</p>
             <p class="hero-lead">{{ $c['lead_hi'] }}</p>
             <div class="hero-cta">
-                <button class="btn btn-primary" data-open-contact="apply">Apply Now</button>
-                <button class="btn btn-outline" data-open-contact>Contact Us</button>
+                <button class="btn btn-primary" data-open-apply>Apply Now</button>
+                <a class="btn btn-outline" href="#themes">View Themes</a>
             </div>
             <div class="stats">
                 @foreach($c['stats'] as [$n, $en, $hi])
@@ -136,7 +135,7 @@
             <div class="banner">
                 <b>{{ $c['last_date'] }}</b>
                 <p>{{ $c['cta_line'] }}</p>
-                <button class="btn btn-primary" data-open-contact="apply">Apply Now</button>
+                <button class="btn btn-primary" data-open-apply>Apply Now</button>
             </div>
         </div>
     </section>
@@ -254,9 +253,8 @@
             </ul>
         </div>
         <div>
-            <h5>Get in Touch</h5>
-            <button class="btn btn-primary" data-open-contact="apply">Apply Now</button>
-            <button class="btn btn-ghost" data-open-contact>Contact Us</button>
+            <h5>Join the Contest</h5>
+            <button class="btn btn-primary" data-open-apply>Apply Now</button>
             <div class="tags">@foreach(array_slice($c['hashtags'], 0, 3) as $h)<span>{{ $h }}</span>@endforeach</div>
         </div>
     </div>
@@ -268,7 +266,7 @@
     </div>
 </footer>
 
-<button class="fab" data-open-contact aria-label="Contact Us">💬 Contact Us</button>
+<button class="fab" data-open-apply aria-label="Apply Now">🎬 Apply Now</button>
 
-@include('partials.contact-modal')
+@include('partials.apply-modal')
 @endsection

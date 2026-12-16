@@ -8,8 +8,7 @@
     $$('.poster').forEach(p => p.hidden = p.id !== t.dataset.tab);
   }));
 
-  // ---------- Progressive enhancement: reveal, scrollspy, floating button ----------
-  document.documentElement.classList.add('js');
+  // ---------- Reveal on scroll, navbar scrollspy, floating button ----------
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if ('IntersectionObserver' in window && !reduce) {
@@ -21,11 +20,8 @@
       el.style.setProperty('--d', Math.min(i, 8) * 0.07 + 's');
       el.classList.add('rv'); io.observe(el);
     });
-  } else {
-    $$('.rv').forEach(el => el.classList.add('in'));
   }
 
-  // highlight current section in navbar
   const links = $$('.nav-links a');
   if ('IntersectionObserver' in window && links.length) {
     const spy = new IntersectionObserver(es => es.forEach(e => {
@@ -34,42 +30,36 @@
     links.forEach(a => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
   }
 
-  // hide floating Contact button over the footer so it never covers text
+  // hide the floating button over the footer so it never covers text
   const fab = $('.fab'), foot = $('.foot');
   if (fab && foot && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => fab.classList.toggle('hide', e.isIntersecting)).observe(foot);
   }
 
-  // ---------- Contact modal ----------
-  const modal = $('#contactModal');
+  // ---------- Apply popup ----------
+  const modal = $('#applyModal');
   if (!modal) return;
-  const form = $('#contactForm');
+  const form = $('#applyForm');
   const list = $('#urlList');
   const MAX_URLS = 10;
 
-  // mode: 'contact' (Contact Us buttons) or 'apply' (Apply Now buttons)
-  const setMode = mode => {
-    $('#f-type').value = mode;
-    $$('[data-contact]', modal).forEach(el => el.textContent = el.dataset[mode]);
-    $('.apply-only', modal).hidden = mode !== 'apply';
-    $('#urlList input').placeholder = mode === 'apply' ? 'Paste your video link' : 'https://instagram.com/...';
-    clearErrors();
-    $('#cm-success').hidden = true; $('#cm-form-wrap').hidden = false;
-  };
-  const open = mode => {
-    setMode(mode);
-    modal.hidden = false; if (fab) fab.classList.add('hide'); document.body.classList.add('lock'); $('[name=name]', form).focus();
+  const open = () => {
+    modal.hidden = false;
+    if (fab) fab.classList.add('hide');
+    document.body.classList.add('lock');
+    $('[name=name]', form).focus();
   };
   const close = () => {
-    modal.hidden = true; document.body.classList.remove('lock'); if (fab) fab.classList.remove('hide');
-    // reset to form view for next time
-    $('#cm-success').hidden = true; $('#cm-form-wrap').hidden = false;
+    modal.hidden = true;
+    document.body.classList.remove('lock');
+    if (fab && !(foot && foot.getBoundingClientRect().top < innerHeight)) fab.classList.remove('hide');
+    $('#ap-success').hidden = true; $('#ap-form-wrap').hidden = false;
   };
-  $$('[data-open-contact]').forEach(b => b.addEventListener('click', () => open(b.dataset.openContact === 'apply' ? 'apply' : 'contact')));
-  $$('[data-close-contact]').forEach(b => b.addEventListener('click', close));
+  $$('[data-open-apply]').forEach(b => b.addEventListener('click', open));
+  $$('[data-close-apply]').forEach(b => b.addEventListener('click', close));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
 
-  // ---------- Multiple URL fields ----------
+  // multiple video links
   $('#addUrl').addEventListener('click', () => {
     if ($$('.url-row', list).length >= MAX_URLS) return;
     const row = $('.url-row', list).cloneNode(true);
@@ -84,45 +74,43 @@
     else $('input', rows[0]).value = '';
   });
 
-  // ---------- Submit (AJAX) ----------
+  // AJAX submit
   const clearErrors = () => {
     $$('.err[data-err]', form).forEach(e => e.textContent = '');
-    $$('input,textarea', form).forEach(i => i.classList.remove('bad'));
-    $('#cmError').hidden = true;
+    $$('input,textarea,select', form).forEach(i => i.classList.remove('bad'));
+    $('#apError').hidden = true;
   };
   const showErr = (key, msg) => {
-    const el = $(`[data-err="${key}"]`, form);
-    if (el) el.textContent = msg;
+    const el = $(`[data-err="${key}"]`, form); if (el) el.textContent = msg;
     const inp = $(`[name="${key}"]`, form); if (inp) inp.classList.add('bad');
   };
+  const fail = msg => { const m = $('#apError'); m.textContent = msg; m.hidden = false; };
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
     clearErrors();
-    const btn = $('#cmSubmit'); btn.disabled = true; btn.textContent = 'Sending…';
-
+    const btn = $('#apSubmit'); btn.disabled = true; btn.textContent = 'Submitting…';
     try {
-      const res = await fetch(form.dataset.action || '/contact', {
+      const res = await fetch(form.dataset.action, {
         method: 'POST',
-        headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': $('meta[name=csrf-token]').content },
+        headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': $('input[name=_token]', form).value },
         body: new FormData(form),
       });
       const data = await res.json().catch(() => ({}));
-
       if (res.status === 422) {
         Object.entries(data.errors || {}).forEach(([k, v]) => showErr(k.startsWith('urls') ? 'urls' : k, v[0]));
       } else if (!res.ok) {
-        const m = $('#cmError'); m.textContent = data.message || 'Something went wrong. Please try again.'; m.hidden = false;
+        fail(data.message || 'Something went wrong. Please try again.');
       } else {
-        $('#cm-success-text').textContent = data.message;
-        $('#cm-form-wrap').hidden = true; $('#cm-success').hidden = false;
-        const keep = $('#f-type').value; form.reset(); $('#f-type').value = keep;
+        $('#ap-success-text').textContent = data.message;
+        $('#ap-form-wrap').hidden = true; $('#ap-success').hidden = false;
+        form.reset();
         $$('.url-row', list).slice(1).forEach(r => r.remove());
       }
     } catch (err) {
-      const m = $('#cmError'); m.textContent = 'Network error. Please check your connection.'; m.hidden = false;
+      fail('Network error. Please check your connection.');
     } finally {
-      btn.disabled = false; btn.textContent = btn.dataset[$('#f-type').value];
+      btn.disabled = false; btn.textContent = 'Submit Application';
     }
   });
 })();
