@@ -174,7 +174,7 @@ return [
         'how_h' => 'प्रतियोगिता में कैसे भाग लें?',
         'how' => ['अपनी पसंद के विषय पर वीडियो तैयार करें।', 'वीडियो अपने Instagram, Facebook या X अकाउंट पर अपलोड करें।', 'अपलोड किए गए वीडियो का लिंक दिए गए आवेदन फॉर्म के माध्यम से सबमिट करें।'],
         'select' => 'वीडियो की गुणवत्ता, क्रिएटिविटी और दिशा-निर्देशों के पालन के आधार पर चयन किया जाएगा।',
-        'last' => 'आवेदन की अंतिम तिथि: 23 जनवरी 2027 | QR कोड स्कैन करें / Apply Now',
+        'last' => 'आवेदन की अंतिम तिथि: 23 जनवरी 2027',
         'closing' => 'अपनी प्रतिभा दिखाइए, अपनी कहानी दुनिया तक पहुंचाइए! गंधवानी के क्रिएटर्स, अब आपकी बारी है!',
     ],
 
@@ -195,7 +195,7 @@ return [
         'how_h' => 'HOW TO PARTICIPATE?',
         'how' => ['Create a video on any one of the given themes.', 'Upload your video on your Instagram, Facebook or X account.', 'Submit your video link through the official participation form.'],
         'select' => 'Top 50 entries will be selected based on creativity, video quality and adherence to the participation guidelines.',
-        'last' => 'LAST DATE TO APPLY: 23 JANUARY 2027 | APPLY NOW – SCAN QR CODE',
+        'last' => 'LAST DATE TO APPLY: 23 JANUARY 2027',
         'closing' => 'Showcase Your Creativity. Share Your Story. Gandhwani Creators, This Is Your Opportunity!',
     ],
 ];

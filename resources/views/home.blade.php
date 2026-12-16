@@ -5,18 +5,6 @@
 <header class="nav">
     <div class="wrap nav-in">
         <a href="#top" class="brand">गंधवानी <span>Video Contest</span></a>
-        <nav class="nav-links">
-            <a href="#about">About</a>
-            <a href="#themes">Themes</a>
-            <a href="#rewards">Rewards</a>
-            <a href="#participate">Participate</a>
-            <a href="#plan">Plan</a>
-            <a href="#rules">Rules</a>
-            <a href="#posters">Posters</a>
-        </nav>
-        <div class="nav-btns">
-            <button class="btn btn-primary" data-open-apply>Apply Now</button>
-        </div>
     </div>
 </header>
 
@@ -24,7 +12,6 @@
     {{-- HERO --}}
     <section class="hero">
         <div class="wrap">
-            <!-- <span class="pill">CAMPAIGN PROPOSAL</span> -->
             <h1>GANDHWANI<br><em>VIDEO CREATIVE</em><br>CONTEST</h1>
             <p class="hero-hi">{{ $c['tagline_hi'] }}</p>
             <p class="hero-en">{{ $c['tagline_en'] }}</p>
@@ -116,58 +103,10 @@
                 @endforeach
             </div>
 
-            <div class="two mt">
-                <div>
-                    <h3>Registration Form Fields <small>आवेदन फॉर्म में क्या रहेगा</small></h3>
-                    <dl class="dl">
-                        @foreach($c['form_fields'] as [$k, $v])<dt>{{ $k }}</dt><dd>{{ $v }}</dd>@endforeach
-                    </dl>
-                    <p class="note">{{ $c['form_note'] }}</p>
-                </div>
-                <div>
-                    <h3>Selection Criteria <small>चयन के आधार</small></h3>
-                    <dl class="dl">
-                        @foreach($c['criteria'] as [$k, $v])<dt>{{ $k }}</dt><dd>{{ $v }}</dd>@endforeach
-                    </dl>
-                </div>
-            </div>
-
             <div class="banner">
                 <b>{{ $c['last_date'] }}</b>
                 <p>{{ $c['cta_line'] }}</p>
                 <button class="btn btn-primary" data-open-apply>Apply Now</button>
-            </div>
-        </div>
-    </section>
-
-    {{-- EXECUTION PLAN --}}
-    <section id="plan" class="sec alt">
-        <div class="wrap">
-            <h2>Campaign Timeline <small>कैंपेन कैसे चलेगा (सुझाई गई टाइमलाइन)</small></h2>
-            <ol class="timeline">
-                @foreach($c['timeline'] as $i => [$phase, $when, $act])
-                    <li>
-                        <span class="num">{{ $i + 1 }}</span>
-                        <div><b>{{ $phase }}</b>@if($when)<small>{{ $when }}</small>@endif<p>{{ $act }}</p></div>
-                    </li>
-                @endforeach
-            </ol>
-
-            <div class="two mt">
-                <div>
-                    <h3>Promotion Channels <small>प्रचार के माध्यम</small></h3>
-                    <dl class="dl">
-                        @foreach($c['channels'] as [$k, $v])<dt>{{ $k }}</dt><dd>{{ $v }}</dd>@endforeach
-                    </dl>
-                    <h3 class="mt">Suggested Hashtags <small>हैशटैग (सुझाव)</small></h3>
-                    <div class="tags">@foreach($c['hashtags'] as $h)<span>{{ $h }}</span>@endforeach</div>
-                </div>
-                <div>
-                    <h3>Team Roles <small>टीम की जिम्मेदारियां</small></h3>
-                    <dl class="dl">
-                        @foreach($c['team'] as [$k, $v])<dt>{{ $k }}</dt><dd>{{ $v }}</dd>@endforeach
-                    </dl>
-                </div>
             </div>
         </div>
     </section>
@@ -180,16 +119,6 @@
 
             <h3 class="mt">Content Guidelines <small>कंटेंट गाइडलाइन (सुझाव)</small></h3>
             <ul class="checks">@foreach($c['guidelines'] as $r)<li>{{ $r }}</li>@endforeach</ul>
-
-            <h3 class="mt">Benefits of the Campaign <small>कैंपेन से फायदे</small></h3>
-            <div class="grid g4">
-                @foreach($c['benefits'] as [$ic, $t, $d])
-                    <div class="card"><i class="ic">{{ $ic }}</i><h4>{{ $t }}</h4><p>{{ $d }}</p></div>
-                @endforeach
-            </div>
-
-            <h3 class="mt">Success Metrics <small>सफलता कैसे मापेंगे</small></h3>
-            <dl class="dl">@foreach($c['metrics'] as [$k, $v])<dt>{{ $k }}</dt><dd>{{ $v }}</dd>@endforeach</dl>
         </div>
     </section>
 
@@ -211,6 +140,7 @@
                 <h4>{{ $hi['rewards_h'] }}</h4><ul>@foreach($hi['rewards'] as $r)<li>{{ $r }}</li>@endforeach</ul>
                 <h4>{{ $hi['how_h'] }}</h4><ol>@foreach($hi['how'] as $r)<li>{{ $r }}</li>@endforeach</ol>
                 <p>{{ $hi['select'] }}</p><p><b>{{ $hi['last'] }}</b></p><p>{{ $hi['closing'] }}</p>
+                <button class="btn btn-primary" data-open-apply>Apply Now</button>
             </article>
 
             <article class="poster" id="p-en" hidden lang="en">
@@ -221,50 +151,12 @@
                 <h4>{{ $en['rewards_h'] }}</h4><ul>@foreach($en['rewards'] as $r)<li>{{ $r }}</li>@endforeach</ul>
                 <h4>{{ $en['how_h'] }}</h4><ol>@foreach($en['how'] as $r)<li>{{ $r }}</li>@endforeach</ol>
                 <p>{{ $en['select'] }}</p><p><b>{{ $en['last'] }}</b></p><p>{{ $en['closing'] }}</p>
+                <button class="btn btn-primary" data-open-apply>Apply Now</button>
             </article>
+
         </div>
     </section>
 </main>
-
-<footer class="foot">
-    <div class="wrap foot-grid">
-        <div class="foot-brand">
-            <b>{{ $c['title_hi'] }}<br><span>{{ $c['tagline_hi'] }}</span></b>
-            <p>{{ $c['lead_hi'] }}</p>
-        </div>
-        <div>
-            <h5>Quick Links</h5>
-            <ul>
-                <li><a href="#about">About the Campaign</a></li>
-                <li><a href="#themes">Themes &amp; Formats</a></li>
-                <li><a href="#rewards">Rewards</a></li>
-                <li><a href="#participate">How to Participate</a></li>
-                <li><a href="#rules">Rules &amp; Guidelines</a></li>
-                <li><a href="#posters">Poster Content</a></li>
-            </ul>
-        </div>
-        <div>
-            <h5>Contest Info</h5>
-            <ul class="info">
-                <li><i>📅</i><span>Last date: 23 जनवरी 2027</span></li>
-                <li><i>🏆</i><span>Top 50 – ₹1,000 से ₹10,000</span></li>
-                <li><i>🎁</i><span>Top 5 – Surprise gift + Cash</span></li>
-                <li><i>📱</i><span>Instagram · Facebook · X</span></li>
-            </ul>
-        </div>
-        <div>
-            <h5>Join the Contest</h5>
-            <button class="btn btn-primary" data-open-apply>Apply Now</button>
-            <div class="tags">@foreach(array_slice($c['hashtags'], 0, 3) as $h)<span>{{ $h }}</span>@endforeach</div>
-        </div>
-    </div>
-    <div class="foot-bar">
-        <div class="wrap">
-            <span>{{ $c['footer'] }}</span>
-            <a href="#top">Back to top ↑</a>
-        </div>
-    </div>
-</footer>
 
 <button class="fab" data-open-apply aria-label="Apply Now">🎬 Apply Now</button>
 
