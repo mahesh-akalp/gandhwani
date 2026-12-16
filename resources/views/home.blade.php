@@ -24,7 +24,7 @@
     {{-- HERO --}}
     <section class="hero">
         <div class="wrap">
-            <span class="pill">CAMPAIGN PROPOSAL</span>
+            <!-- <span class="pill">CAMPAIGN PROPOSAL</span> -->
             <h1>GANDHWANI<br><em>VIDEO CREATIVE</em><br>CONTEST</h1>
             <p class="hero-hi">{{ $c['tagline_hi'] }}</p>
             <p class="hero-en">{{ $c['tagline_en'] }}</p>
@@ -260,7 +260,7 @@
     </div>
     <div class="foot-bar">
         <div class="wrap">
-            <span>{{ $c['footer'] }} · {{ $c['month'] }}</span>
+            <span>{{ $c['footer'] }}</span>
             <a href="#top">Back to top ↑</a>
         </div>
     </div>

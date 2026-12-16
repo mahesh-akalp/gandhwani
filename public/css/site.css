@@ -161,8 +161,8 @@ p{margin:0 0 1em}
 .foot-brand b span{color:var(--saffron)}
 .foot-brand p{margin:.8rem 0 0;font-size:.92rem;max-width:34ch}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem;font-size:.92rem}
-.foot a{color:#c3d1e4;text-decoration:none;transition:color .2s,padding-left .2s}
-.foot ul a:hover{color:var(--saffron);padding-left:6px}
+.foot a{color:#c3d1e4;text-decoration:none}
+.foot ul a:hover{color:var(--saffron)}
 .foot .info li{display:flex;gap:10px}.foot .info i{font-style:normal}
 .foot .tags span{background:transparent;border-color:rgba(255,255,255,.25);color:#c3d1e4;font-size:.78rem}
 .foot .btn{margin-bottom:1rem}.foot .btn-ghost{color:var(--saffron);border-color:var(--saffron)}

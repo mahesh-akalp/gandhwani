@@ -36,9 +36,6 @@
         <div class="card">
             <h3>Actions</h3>
             <div style="display:grid;gap:8px">
-                <a class="btn btn-n" href="tel:{{ $application->mobile }}">📞 Call</a>
-                <a class="btn btn-p" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener">💬 WhatsApp</a>
-                @if($application->email)<a class="btn btn-o" href="mailto:{{ $application->email }}">✉️ Email</a>@endif
                 <form method="POST" action="{{ route('admin.applications.destroy', $application) }}" onsubmit="return confirm('Delete this application permanently?')">
                     @csrf @method('DELETE')<button class="btn btn-d" style="width:100%;justify-content:center">🗑 Delete application</button>
                 </form>

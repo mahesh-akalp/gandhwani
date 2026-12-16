@@ -13,7 +13,6 @@ return [
     'tagline_en' => 'Create Content. Win Rewards.',
     'lead_hi' => 'नेता प्रतिपक्ष श्री उमंग सिंघार जी से जुड़ी अपनी कहानी को दीजिए वीडियो का रूप',
     'footer' => 'Social Media Campaign | Gandhwani',
-    'month' => 'November 2026',
 
     'stats' => [
         ['5', 'Video Formats', 'वीडियो फॉर्मेट'],
