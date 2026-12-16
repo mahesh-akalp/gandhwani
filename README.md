@@ -30,17 +30,16 @@ stored in MySQL and managed from a secured admin panel.
 ## Features
 
 **Public website**
-- Responsive single-page site: campaign overview, objectives, 9 themes, 5 video formats, content ideas,
-  rewards, how to participate, selection criteria, timeline, rules, guidelines, benefits, success metrics
-  and Hindi / English poster copy.
+- Responsive single-page site: campaign overview and objectives, 9 themes, 5 video formats, content ideas,
+  rewards, how to participate, rules, guidelines and Hindi / English poster copy.
 - **Apply Now** popup form with validation and AJAX submission (no page reload).
 - Multiple video links per application (up to 10).
 - Hover effects, scroll reveal and active-section highlighting (respects `prefers-reduced-motion`).
 
 **Admin panel**
 - Secure login (session-based, rate-limited).
-- Dashboard with totals, a 7-day chart, top themes and formats, and recent applications.
-- Applications list with search, theme / format / date filters and pagination.
+- Dashboard with totals, a 7-day chart and recent applications.
+- Applications list with search, date filter and pagination.
 - Application detail page with clickable video links and Call / WhatsApp / Email shortcuts.
 - Delete applications.
 - CSV export (UTF-8 with BOM, opens correctly in Excel with Hindi text) — see [Export behaviour](#export-behaviour).
@@ -131,7 +130,7 @@ php artisan serve
 ## Usage
 
 ### Applying (visitors)
-1. Click **Apply Now** (navbar, hero, footer or the floating button).
+1. Click **Apply Now** (navbar, hero, participation section, poster content or the floating button).
 2. Fill in the form:
 
    | Field | Rule |
@@ -140,15 +139,13 @@ php artisan serve
    | Mobile | required, 10-digit Indian number (optional `+91`) |
    | Address | required |
    | Email | optional |
-   | Theme | required, one of the 9 contest themes |
-   | Video format | required: Reel, Short Film, Documentary, Monologue or Memories |
    | Video link(s) | required, at least one valid URL; up to 10 |
 
 3. Submit. A confirmation message is shown and the application is saved.
 
 ### Managing applications (admin)
 - **Dashboard** – overview of totals and trends.
-- **Applications** – search by name, mobile, email or address; filter by theme, format and date range.
+- **Applications** – search by name, mobile, email or address; filter by date range.
 - **View** – full details and links; call, WhatsApp or email the applicant.
 - **Delete** – permanently removes an application (confirmation required).
 
@@ -161,15 +158,13 @@ The **Export CSV** button on the Applications page works as follows:
 | No rows are ticked | **All** applications matching the current search / filters are exported, across every page |
 
 Ticked rows apply to the current page only; to export across pages use the filters.
-CSV columns: `Name, Mobile, Email, Address, Theme, Format, Video Links, Submitted At`.
+CSV columns: `ID, Name, Mobile, Email, Address, Video Links, Submitted At`.
 
 ## Editing Site Content
 
 All page text (Hindi and English) lives in **`config/contest.php`**: stats, themes, formats, rewards,
-timeline, rules, poster copy and more. Edit the values there — no changes to the Blade templates are needed.
+rules, poster copy and more. Edit the values there — no changes to the Blade templates are needed.
 After editing in production run `php artisan config:clear` (or `config:cache` again).
-
-> The popup's Theme and Format dropdowns read from the same file, so they stay in sync with the page.
 
 ## Project Structure
 
@@ -207,8 +202,6 @@ Table **`applications`**
 | `mobile`     | varchar(20)     | |
 | `address`    | text            | |
 | `email`      | varchar(255)    | nullable |
-| `theme`      | varchar(255)    | indexed |
-| `format`     | varchar(50)     | indexed |
 | `urls`       | json            | list of video links |
 | `ip_address` | varchar(45)     | nullable |
 | `created_at` / `updated_at` | timestamps | `created_at` indexed |
@@ -250,7 +243,7 @@ php artisan config:cache && php artisan route:cache && php artisan view:cache
 
 - CSRF protection on all forms; admin routes protected by authentication middleware.
 - Login and application endpoints are rate-limited.
-- Server-side validation of every field, including theme / format against the allowed lists.
+- Server-side validation of every field.
 - Output is escaped by Blade; video links open with `rel="noopener noreferrer"`.
 - Applicant personal data (name, mobile, address) is stored — restrict database and admin access accordingly
   and comply with applicable data-protection rules.

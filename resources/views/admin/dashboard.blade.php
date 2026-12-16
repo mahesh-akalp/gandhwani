@@ -8,33 +8,16 @@
     <div class="st" style="--c:#1A4A80"><small>This month</small><b>{{ $month }}</b></div>
 </div>
 
-<div class="grid2">
-    <div class="card">
-        <h3>Applications – last 7 days</h3>
-        <div class="bars">
-            @foreach($chart as $d)
-                <div class="bar {{ $d['count'] ? '' : 'zero' }}" title="{{ $d['date'] }}: {{ $d['count'] }}">
-                    <b>{{ $d['count'] }}</b>
-                    <i style="height:{{ max(3, $d['count'] / $maxDay * 100) }}%"></i>
-                    <span>{{ $d['label'] }}</span>
-                </div>
-            @endforeach
-        </div>
-    </div>
-    <div class="card">
-        <h3>Top themes</h3>
-        @forelse($themes as $th)
-            <div class="meter"><div><em style="font-style:normal">{{ \Illuminate\Support\Str::limit($th->theme, 34) }}</em><b>{{ $th->c }}</b></div>
-                <span><i style="width:{{ $total ? $th->c / $total * 100 : 0 }}%"></i></span></div>
-        @empty <p class="empty">No applications yet.</p> @endforelse
-
-        @if($formats->count())
-            <h3 style="margin-top:20px">Formats</h3>
-            @foreach($formats as $f)
-                <div class="meter"><div><em style="font-style:normal">{{ $f->format }}</em><b>{{ $f->c }}</b></div>
-                    <span><i style="width:{{ $total ? $f->c / $total * 100 : 0 }}%;background:var(--saffron)"></i></span></div>
-            @endforeach
-        @endif
+<div class="card" style="margin-bottom:20px">
+    <h3>Applications – last 7 days</h3>
+    <div class="bars">
+        @foreach($chart as $d)
+            <div class="bar {{ $d['count'] ? '' : 'zero' }}" title="{{ $d['date'] }}: {{ $d['count'] }}">
+                <b>{{ $d['count'] }}</b>
+                <i style="height:{{ max(3, $d['count'] / $maxDay * 100) }}%"></i>
+                <span>{{ $d['label'] }}</span>
+            </div>
+        @endforeach
     </div>
 </div>
 
@@ -50,8 +33,14 @@
                 <tr>
                     <td><div class="who"><div class="av">{{ $a->initials }}</div>
                         <div><a href="{{ route('admin.applications.show', $a) }}">{{ $a->name }}</a><small>{{ $a->mobile }}</small></div></div></td>
-                    <td class="mut clip">{{ $a->theme }}</td>
-                    <td><span class="badge b-apply">{{ $a->format }}</span></td>
+                    <td class="mut clip">{{ $a->address }}</td>
+                    <td class="lnks">
+                        @php $links = $a->urls ?? []; @endphp
+                        @if($links)
+                            <a href="{{ $links[0] }}" target="_blank" rel="noopener noreferrer" title="{{ $links[0] }}">🔗 {{ \Illuminate\Support\Str::limit(preg_replace('#^https?://(www\.)?#', '', $links[0]), 30) }}</a>
+                            @if(count($links) > 1)<small>+{{ count($links) - 1 }} more</small>@endif
+                        @endif
+                    </td>
                     <td class="mut" style="white-space:nowrap">{{ $a->created_at->diffForHumans() }}</td>
                 </tr>
             @empty <tr><td class="empty">No applications yet.</td></tr> @endforelse

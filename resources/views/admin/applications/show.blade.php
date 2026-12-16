@@ -10,12 +10,10 @@
             <div class="av">{{ $application->initials }}</div>
             <div>
                 <h2 style="font-size:1.35rem">{{ $application->name }}</h2>
-                <span class="badge b-apply">{{ $application->format }}</span>
+                <span class="mut">{{ $application->mobile }}</span>
             </div>
         </div>
         <dl class="kv">
-            <dt>Theme</dt><dd>{{ $application->theme }}</dd>
-            <dt>Format</dt><dd>{{ $application->format }}</dd>
             <dt>Mobile</dt><dd>{{ $application->mobile }}</dd>
             <dt>Email</dt><dd>{{ $application->email ?: '—' }}</dd>
             <dt>Address</dt><dd>{!! nl2br(e($application->address)) !!}</dd>
@@ -36,6 +34,9 @@
         <div class="card">
             <h3>Actions</h3>
             <div style="display:grid;gap:8px">
+                <a class="btn btn-n" href="tel:{{ $application->mobile }}">📞 Call</a>
+                <a class="btn btn-p" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener">💬 WhatsApp</a>
+                @if($application->email)<a class="btn btn-o" href="mailto:{{ $application->email }}">✉️ Email</a>@endif
                 <form method="POST" action="{{ route('admin.applications.destroy', $application) }}" onsubmit="return confirm('Delete this application permanently?')">
                     @csrf @method('DELETE')<button class="btn btn-d" style="width:100%;justify-content:center">🗑 Delete application</button>
                 </form>

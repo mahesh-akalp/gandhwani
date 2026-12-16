@@ -107,3 +107,7 @@ table.t{width:100%;border-collapse:collapse}
 @media(max-width:800px){.lg{grid-template-columns:1fr}.lg-art{display:none}}
 .bar-tools select{font:inherit;padding:.55em .8em;border:1.5px solid var(--line);border-radius:10px;background:#fff;max-width:200px}
 .bar-tools select:focus{outline:0;border-color:var(--saffron);box-shadow:0 0 0 3px rgba(242,140,40,.18)}
+
+.lnks{min-width:230px}
+.lnks a{display:block;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem;text-decoration:none;color:var(--blue);padding:1px 0}
+.lnks a:hover{color:var(--saffron-d);text-decoration:underline}

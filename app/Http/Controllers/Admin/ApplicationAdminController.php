@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class ApplicationAdminController extends Controller
 {
-    /** Shared filter: search, theme, format, date range and (optionally) ticked row ids. */
+    /** Shared filter: search, date range and (optionally) ticked row ids. */
     private function filtered(Request $r)
     {
         return Application::query()
@@ -19,8 +19,6 @@ class ApplicationAdminController extends Controller
                     ->orWhere('email', 'like', "%{$q}%")
                     ->orWhere('address', 'like', "%{$q}%"));
             })
-            ->when($r->theme, fn ($q, $v) => $q->where('theme', $v))
-            ->when($r->format, fn ($q, $v) => $q->where('format', $v))
             ->when($r->from, fn ($q, $d) => $q->whereDate('created_at', '>=', $d))
             ->when($r->to, fn ($q, $d) => $q->whereDate('created_at', '<=', $d))
             ->when($r->ids, fn ($q, $ids) => $q->whereIn('id', array_map('intval', (array) $ids)))
@@ -48,8 +46,6 @@ class ApplicationAdminController extends Controller
             'month'   => Application::where('created_at', '>=', now()->startOfMonth())->count(),
             'chart'   => $chart,
             'maxDay'  => max(1, $chart->max('count')),
-            'themes'  => Application::selectRaw('theme, count(*) as c')->groupBy('theme')->orderByDesc('c')->limit(5)->get(),
-            'formats' => Application::selectRaw('format, count(*) as c')->groupBy('format')->orderByDesc('c')->get(),
             'recent'  => Application::latest()->limit(8)->get(),
         ]);
     }
@@ -84,10 +80,10 @@ class ApplicationAdminController extends Controller
         return response()->streamDownload(function () use ($query) {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF"); // UTF-8 BOM so Excel displays Hindi correctly
-            fputcsv($out, ['Name', 'Mobile', 'Email', 'Address', 'Theme', 'Format', 'Video Links', 'Submitted At']);
+            fputcsv($out, ['ID', 'Name', 'Mobile', 'Email', 'Address', 'Video Links', 'Submitted At']);
             foreach ($query->cursor() as $a) {
-                fputcsv($out, [$a->name, $a->mobile, $a->email, $a->address,
-                    $a->theme, $a->format, implode(' | ', $a->urls ?? []), $a->created_at]);
+                fputcsv($out, [$a->id, $a->name, $a->mobile, $a->email, $a->address,
+                    implode(' | ', $a->urls ?? []), $a->created_at]);
             }
             fclose($out);
         }, 'applications-' . now()->format('Ymd-His') . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);

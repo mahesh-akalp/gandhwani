@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Application extends Model
 {
-    protected $fillable = ['name', 'mobile', 'address', 'email', 'theme', 'format', 'urls', 'ip_address'];
+    use HasFactory;
+
+    protected $fillable = ['name', 'mobile', 'address', 'email', 'urls', 'ip_address'];
 
     protected $casts = ['urls' => 'array'];
 

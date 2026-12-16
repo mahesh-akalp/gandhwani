@@ -5,7 +5,7 @@
 
         <aside class="cm-side">
             <h3 id="ap-title">Apply Now <small>आवेदन करें</small></h3>
-            <p>अपनी थीम चुनिए, वीडियो का लिंक जोड़िए और आवेदन भेज दीजिए।<br>Pick a theme, add your video link and apply.</p>
+            <p>अपना वीडियो लिंक जोड़िए और आवेदन भेज दीजिए।<br>Add your video link and apply.</p>
             <ul>
                 <li>Quick – takes under a minute</li>
                 <li>Video must be on a public Instagram, Facebook or X account</li>
@@ -55,34 +55,6 @@
                             <input id="f-email" type="email" name="email" maxlength="190" placeholder="you@example.com" autocomplete="email">
                         </div>
                         <em class="err" data-err="email"></em>
-                    </div>
-
-                    <div class="fld">
-                        <label for="f-theme">Theme <i>*</i> <small>विषय</small></label>
-                        <div class="inp sel">
-                            <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
-                            <select id="f-theme" name="theme" required>
-                                <option value="">Choose a theme</option>
-                                @foreach(config('contest.themes') as [$hi, $en])
-                                    <option value="{{ $hi }}">{{ $hi }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <em class="err" data-err="theme"></em>
-                    </div>
-
-                    <div class="fld">
-                        <label for="f-format">Video format <i>*</i> <small>फॉर्मेट</small></label>
-                        <div class="inp sel">
-                            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-                            <select id="f-format" name="format" required>
-                                <option value="">Choose a format</option>
-                                @foreach(config('contest.formats') as [$ic, $en, $hi])
-                                    <option value="{{ $en }}">{{ $en }} – {{ $hi }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <em class="err" data-err="format"></em>
                     </div>
 
                     <div class="links-box">
