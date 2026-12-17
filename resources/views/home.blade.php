@@ -4,7 +4,7 @@
 @section('body')
 <header class="nav">
     <div class="wrap nav-in">
-        <a href="#top" class="brand">गंधवानी <span>Video Contest</span></a>
+        <a href="#top" class="brand">जन-उमंग <span>Video Contest</span></a>
     </div>
 </header>
 
@@ -12,14 +12,26 @@
     {{-- HERO --}}
     <section class="hero">
         <div class="wrap">
-            <h1>GANDHWANI<br><em>VIDEO CREATIVE</em><br>CONTEST</h1>
-            <p class="hero-hi">{{ $c['tagline_hi'] }}</p>
-            <p class="hero-en">{{ $c['tagline_en'] }}</p>
-            <p class="hero-lead">{{ $c['lead_hi'] }}</p>
-            <div class="hero-cta">
-                <button class="btn btn-primary" data-open-apply>Apply Now</button>
-                <a class="btn btn-outline" href="#themes">View Themes</a>
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>{{ $c['tagline_hi'] }}</h1>
+                    {{-- <p class="hero-hi">जन-उमंग<br>VIDEO CONTEST</p> --}}
+                    <p class="hero-en">{{ $c['tagline_en'] }}</p>
+                    <p class="hero-lead">{{ $c['lead_hi'] }}</p>
+                    <div class="hero-cta">
+                        <button class="btn btn-primary" data-open-apply>Apply Now</button>
+                        <a class="btn btn-outline" href="#themes">View Themes</a>
+                    </div>
+                </div>
+
+                <div class="hero-photo">
+                    <figure>
+                        <img src="{{ asset('images/umang-singhar.jpg') }}" alt="श्री उमंग सिंघार" width="800" height="1000" fetchpriority="high">
+                        <figcaption><b>श्री उमंग सिंघार</b><span>नेता प्रतिपक्ष</span></figcaption>
+                    </figure>
+                </div>
             </div>
+
             <div class="stats">
                 @foreach($c['stats'] as [$n, $en, $hi])
                     <div class="stat"><b>{{ $n }}</b><span>{{ $en }}</span><small>{{ $hi }}</small></div>

@@ -7,45 +7,43 @@
 return [
 
 
-    'title_en' => 'Gandhwani Video Creative Contest',
-    'title_hi' => 'गंधवानी वीडियो क्रिएटिव कॉन्टेस्ट',
+    'title_en' => 'Jan-Umang Video Contest',
+    'title_hi' => 'जन-उमंग वीडियो कॉन्टेस्ट',
     'tagline_hi' => 'कंटेंट बनाओ – इनाम पाओ',
     'tagline_en' => 'Create Content. Win Rewards.',
-    'lead_hi' => 'नेता प्रतिपक्ष श्री उमंग सिंघार जी से जुड़ी अपनी कहानी को दीजिए वीडियो का रूप',
-    'footer' => 'Social Media Campaign | Gandhwani',
+    'lead_hi' => 'मध्यप्रदेश के नेता प्रतिपक्ष उमंग सिंघार जी से जुड़ी अपनी यादों, अनुभवों और प्रेरणादायक कहानियों को एक वीडियो के ज़रिए साझा करें और जीतें शानदार इनाम!',
 
     'stats' => [
         ['5', 'Video Formats', 'वीडियो फॉर्मेट'],
         ['9', 'Creative Themes', 'विषय'],
         ['₹1K–10K', 'Top 50 Winners', 'विजेता'],
-        ['23 Jan', 'Last Date', 'अंतिम तिथि'],
+        ['23 Jan', 'Prize Distribution', 'पुरस्कार वितरण'],
     ],
 
-    'about' => 'यह अभियान एक Video Contest और Creative Storytelling Event है, जिसमें गंधवानी के लोगों को आमंत्रित किया जा रहा है कि वे नेता प्रतिपक्ष उमंग सिंघार जी से जुड़ी अपनी कहानियां, अनुभव और यादें वीडियो के माध्यम से साझा करें।
-लोग अपना वीडियो अपने Instagram, Facebook या X अकाउंट पर अपलोड करेंगे और उसका लिंक आधिकारिक Participation Form के जरिए भेजेंगे। सबसे बेहतरीन Top 50 कंटेंट क्रिएटर्स को ₹1,000 से ₹10,000 तक का इनाम मिलेगा और Top 5 के लिए शानदार सरप्राइज इनाम के साथ नकद इनाम भी रहेगा। अंतिम तिथि 23 जनवरी है, जो उमंग सिंघार जी का जन्मदिवस है।',
+    'about' => 'यह एक अनूठा वीडियो कॉन्टैस्ट और क्रिएटिव स्टोरीटेलिंग इवेंट है। इसमें हम मध्यप्रदेश के सभी नागरिकों को आमंत्रित करते हैं कि वे उमंग सिंघार जी के साथ अपने अनुभवों, मुलाकात की यादों या उनके व्यक्तित्व से जुड़ी कहानियों को क्रिएटिव तरीके से कैमरे पर बयां करें। चाहे वह एक छोटी सी मुलाकात हो या किसी बदलाव की कहानी, हम आपकी आवाज़ सुनने के लिए उत्सुक हैं!
+ इस प्रतियोगिता में भाग लेने के लिए अपना वीडियो अपने Instagram, Facebook या X अकाउंट पर अपलोड करें और उसका लिंक आधिकारिक Participation Form के ज़रिए भेजें। सबसे बेहतरीन Top 50 कंटेंट क्रिएटर्स को ₹1,000 से ₹10,000 तक का नकद इनाम दिया जाएगा, जबकि Top 5 विजेताओं को नकद राशि के साथ शानदार सरप्राइज इनाम भी मिलेगा। इस प्रतियोगिता में भाग लेने की अंतिम तिथि 20 जनवरी है और पुरस्कार वितरण उमंग सिंघार जी के जन्मदिवस के अवसर पर 23 जनवरी को किया जाएगा।',
 
     'objectives' => [
-        ['Public Participation', 'गंधवानी के युवाओं, क्रिएटर्स और आम नागरिकों को सीधे अभियान से जोड़ना।'],
+        ['Public Participation', 'युवाओं, क्रिएटर्स और आम नागरिकों को सीधे अभियान से जोड़ना।'],
         ['Authentic Storytelling', 'जनता के अपने अनुभवों और यादों से असली, भरोसेमंद कंटेंट तैयार करना।'],
         ['Social Media Reach', 'Instagram, Facebook और X पर organic reach और engagement बढ़ाना।'],
-        ['Local Creator Community', 'गंधवानी के स्थानीय टैलेंट को मंच और पहचान देना।'],
-        ['Content Library', 'भविष्य की पोस्ट, रील्स और कैंपेन के लिए जनता द्वारा बनाया गया कंटेंट बैंक तैयार करना।'],
+        ['Local Creator Community', 'स्थानीय टैलेंट को मंच और पहचान देना।'],
         ['Emotional Connect', 'नेता और जनता के बीच व्यक्तिगत जुड़ाव को और मजबूत करना।'],
     ],
 
     'glance' => [
-        ['Campaign Name', 'Gandhwani Video Creative Contest'],
-        ['Target Audience', 'गंधवानी के युवा, क्रिएटर्स, कलाकार, कार्यकर्ता और आम नागरिक'],
+        ['Campaign Name', 'Jan-Umang Video Creative Contest'],
+        ['Target Audience', 'युवा, क्रिएटर्स, कलाकार, कार्यकर्ता और आम नागरिक'],
         ['Platforms', 'Instagram, Facebook, X (Twitter)'],
         ['Submission', 'Online Participation Form (वीडियो का पब्लिक लिंक)'],
         ['Selection', 'Top 50 entries – creativity, quality और guidelines के आधार पर (₹1,000 से ₹10,000 तक)'],
-        ['Last Date', '23 जनवरी 2027 (उमंग सिंघार जी का जन्मदिवस)'],
+        ['Prize Distribution', '23 जनवरी 2027 (उमंग सिंघार जी का जन्मदिवस)'],
     ],
 
     'themes' => [
         ['मददगार उमंग सिंघार', 'Umang Singhar – The Helping Hand'],
         ['शिक्षा को बढ़ावा देते उमंग सिंघार', 'Promoting Education'],
-        ['आदिवासी नेता उमंग सिंघार', 'The Tribal Leader'],
+        ['सबके नेता उमंग सिंघार', 'The Mass Leader'],
         ['गंधवानी विधायक उमंग सिंघार', 'MLA of Gandhwani'],
         ['कार्यकर्ताओं के उमंग सिंघार', 'The Leader of Party Workers'],
         ['किसानों के उमंग सिंघार', 'The Voice of Farmers'],
@@ -63,7 +61,7 @@ return [
     ],
 
     'ideas' => [
-        ['Reel', '30–60 सेकंड में "जब उमंग भैया मेरी मदद के लिए आए" जैसी असली घटना, या अपने गांव में हुए किसी काम की झलक।'],
+        ['Reel', '30–60 सेकंड में किसी सच्ची घटना या आपके गाँव में हुए किसी काम की झलक।'],
         ['Short Film', 'किसी छात्र, किसान या बहन की कहानी जिसमें उमंग सिंघार जी की मदद या मार्गदर्शन उसकी जिंदगी बदलता है।'],
         ['Documentary', 'किसी गांव/क्षेत्र में हुए बदलाव और वहां के लोगों की बातचीत पर आधारित वीडियो।'],
         ['Monologue', 'कैमरे के सामने अपनी बात – "मेरे लिए उमंग सिंघार जी कौन हैं।"'],
@@ -98,8 +96,8 @@ return [
         ['Guidelines | दिशा-निर्देश', 'नियमों और थीम का पालन'],
     ],
 
-    'last_date' => 'Last Date to Apply: 23 January 2027 (उमंग सिंघार जी का जन्मदिवस)',
-    'cta_line' => 'अपनी प्रतिभा दिखाइए, अपनी कहानी दुनिया तक पहुंचाइए! गंधवानी के क्रिएटर्स, अब आपकी बारी है!',
+    'last_date' => 'Last Date to Apply: 20 January 2027',
+    'cta_line' => 'अपनी प्रतिभा दिखाइए, अपनी कहानी दुनिया तक पहुंचाइए! क्रिएटर्स, अब आपकी बारी है!',
 
     'timeline' => [
         ['Pre-launch', 'लॉन्च से पहले', 'पोस्टर, रूल बुक और Google Form तैयार करना; hashtag तय करना; teaser पोस्ट; कार्यकर्ताओं और स्थानीय क्रिएटर्स को पहले से जानकारी देना।'],
@@ -116,8 +114,6 @@ return [
         ['Ground Network', 'कार्यकर्ता, गांव-स्तर के ग्रुप्स, WhatsApp'],
         ['Creators', 'स्थानीय क्रिएटर्स द्वारा पहली entries और शेयरिंग'],
     ],
-
-    'hashtags' => ['#KontentBanaoInaamPao', '#GandhwaniVideoContest', '#UmangSinghar', '#MeriKahaniUmangKeSaath', '#GandhwaniCreators'],
 
     'team' => [
         ['Content / Design', 'पोस्टर, रील्स, countdown और विजेता ग्राफिक्स'],
@@ -149,7 +145,7 @@ return [
         ['❤️', 'Authentic Content', 'असली लोगों की असली कहानियां प्रचार से ज्यादा भरोसेमंद लगती हैं।'],
         ['🎥', 'Content Bank', 'सैकड़ों वीडियो भविष्य के पोस्ट और कैंपेन के काम आ सकते हैं।'],
         ['🤝', 'Community Bonding', 'कार्यकर्ताओं, युवाओं और स्थानीय क्रिएटर्स का नेटवर्क मजबूत होता है।'],
-        ['🏆', 'Local Talent', 'गंधवानी के क्रिएटर्स को पहचान और प्रोत्साहन मिलता है।'],
+        ['🏆', 'Local Talent', 'क्रिएटर्स को पहचान और प्रोत्साहन मिलता है।'],
         ['📊', 'Measurable Results', 'Entries, reach, shares और engagement से कैंपेन का असर मापा जा सकता है।'],
         ['🔁', 'Long-term Value', 'यह अभियान आगे भी नए contest और series के लिए आधार बन सकता है।'],
     ],
@@ -163,9 +159,9 @@ return [
 
     // ---- Poster copy ----
     'poster_hi' => [
-        'title' => 'गंधवानी वीडियो क्रिएटिव कॉन्टेस्ट',
+        'title' => 'जन-उमंग वीडियो कॉन्टेस्ट',
         'tagline' => 'कंटेंट बनाओ – इनाम पाओ',
-        'intro' => 'नेता प्रतिपक्ष श्री उमंग सिंघार जी से जुड़ी अपनी कहानी को दीजिए वीडियो का रूप! गंधवानी के युवाओं, क्रिएटर्स, कलाकारों और आम नागरिकों के लिए एक विशेष अवसर। वीडियो रील, शॉर्ट फिल्म, डॉक्यूमेंट्री, मोनोलॉग या किसी यादगार कहानी के माध्यम से अपनी बात रखें।',
+        'intro' => 'नेता प्रतिपक्ष श्री उमंग सिंघार जी से जुड़ी अपनी कहानी को दीजिए वीडियो का रूप! युवाओं, क्रिएटर्स, कलाकारों और आम नागरिकों के लिए एक विशेष अवसर। वीडियो रील, शॉर्ट फिल्म, डॉक्यूमेंट्री, मोनोलॉग या किसी यादगार कहानी के माध्यम से अपनी बात रखें।',
         'themes_h' => 'वीडियो बनाने के लिए प्रमुख विषय',
         'formats_h' => 'वीडियो के फॉर्मेट',
         'formats' => 'Instagram Reel | Short Film | Documentary | Monologue | Personal Story & Memories',
@@ -174,17 +170,17 @@ return [
         'how_h' => 'प्रतियोगिता में कैसे भाग लें?',
         'how' => ['अपनी पसंद के विषय पर वीडियो तैयार करें।', 'वीडियो अपने Instagram, Facebook या X अकाउंट पर अपलोड करें।', 'अपलोड किए गए वीडियो का लिंक दिए गए आवेदन फॉर्म के माध्यम से सबमिट करें।'],
         'select' => 'वीडियो की गुणवत्ता, क्रिएटिविटी और दिशा-निर्देशों के पालन के आधार पर चयन किया जाएगा।',
-        'last' => 'आवेदन की अंतिम तिथि: 23 जनवरी 2027',
-        'closing' => 'अपनी प्रतिभा दिखाइए, अपनी कहानी दुनिया तक पहुंचाइए! गंधवानी के क्रिएटर्स, अब आपकी बारी है!',
+        'last' => 'आवेदन की अंतिम तिथि: 20 जनवरी 2027',
+        'closing' => 'अपनी प्रतिभा दिखाइए, अपनी कहानी दुनिया तक पहुंचाइए! क्रिएटर्स, अब आपकी बारी है!',
     ],
 
     'poster_en' => [
-        'title' => 'GANDHWANI VIDEO CREATIVE CONTEST',
+        'title' => 'JAN-UMANG VIDEO CONTEST',
         'tagline' => 'CREATE CONTENT – WIN REWARDS! (कंटेंट बनाओ – इनाम पाओ)',
-        'intro' => 'Share your story and creative perspective through videos featuring Leader of Opposition Shri Umang Singhar Ji. An exciting opportunity for the youth, creators, artists and people of Gandhwani to showcase their creativity through different video formats.',
+        'intro' => 'Share your story and creative perspective through videos featuring Leader of Opposition Shri Umang Singhar Ji. An exciting opportunity for the youth, creators, artists and people of M.P. to showcase their creativity through different video formats.',
         'themes_h' => 'CHOOSE YOUR THEME',
         'themes' => [
-            'Umang Singhar – The Helping Hand', 'Umang Singhar – Promoting Education', 'Umang Singhar – The Tribal Leader',
+            'Umang Singhar – The Helping Hand', 'Umang Singhar – Promoting Education', 'Umang Singhar – The Mass Leader',
             'Umang Singhar – MLA of Gandhwani', 'Umang Singhar – The Leader of Party Workers', 'Umang Singhar – The Voice of Farmers',
             'Umang Singhar – Bhaiya of the Sisters', 'Umang Singhar – The Voice of the People', 'Stories & Memories Associated with Umang Singhar',
         ],
@@ -195,7 +191,7 @@ return [
         'how_h' => 'HOW TO PARTICIPATE?',
         'how' => ['Create a video on any one of the given themes.', 'Upload your video on your Instagram, Facebook or X account.', 'Submit your video link through the official participation form.'],
         'select' => 'Top 50 entries will be selected based on creativity, video quality and adherence to the participation guidelines.',
-        'last' => 'LAST DATE TO APPLY: 23 JANUARY 2027',
-        'closing' => 'Showcase Your Creativity. Share Your Story. Gandhwani Creators, This Is Your Opportunity!',
+        'last' => 'LAST DATE TO APPLY: 20 JANUARY 2027',
+        'closing' => 'Showcase Your Creativity. Share Your Story. Creators, This Is Your Opportunity!',
     ],
 ];
